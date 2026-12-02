@@ -1,0 +1,29 @@
+# 위키 저장소에는 스키마 · 청크 · 위키 페이지 · 스크립트만 둡니다.
+# 원본(../교육생배포, ../자료_추가)과 원문 캐시(../_cache)는 이 폴더 밖이라 처음부터 들어오지 않습니다.
+
+# 새로 들어온 원본 문서(가리기 전 원문). 반영이 끝나면 inbox/processed/ 로 옮겨지지만 그것도 올리지 않습니다.
+inbox/*
+!inbox/.gitkeep
+
+# 원본 형식 파일은 위키 안 어디에 있어도 올리지 않습니다(pre-commit 훅도 한 번 더 막음)
+*.pdf
+*.hwp
+*.hwpx
+*.docx
+*.xlsx
+*.xls
+*.pptx
+*.zip
+
+# 비밀
+.env
+.env.*
+*firebase-adminsdk*.json
+service-account*.json
+secrets/
+
+# 도구 부산물
+__pycache__/
+*.pyc
+.DS_Store
+.claude/

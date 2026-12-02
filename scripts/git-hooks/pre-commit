@@ -1,0 +1,9 @@
+#!/bin/sh
+# 위키 커밋 전 검사. 설치: git config core.hooksPath scripts/git-hooks  (scripts/commit.py 가 자동으로 설정)
+# 검사 내용은 scripts/precommit.py 에 있습니다.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+PY=$(command -v python3 || command -v python)
+if [ -z "$PY" ]; then
+  echo "[차단] python 을 찾지 못해 위키 검사를 돌릴 수 없습니다."; exit 1
+fi
+exec "$PY" scripts/precommit.py
